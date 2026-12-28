@@ -23,9 +23,10 @@ export function formatNumber(value: number): string {
   return String(Number(value.toFixed(2)));
 }
 
-/** The number in a cell. A blank cell counts as nothing. */
+/** The number in a cell. A blank or nonnumeric cell counts as nothing. */
 function numberIn(cell: string): number {
-  return cell.trim() === '' ? 0 : Number(cell);
+  const value = Number(cell);
+  return Number.isFinite(value) ? value : 0;
 }
 
 function knownColumn(table: Table, name: string): string {
