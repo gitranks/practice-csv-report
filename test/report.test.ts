@@ -20,6 +20,16 @@ describe('buildReport', () => {
     });
   });
 
+  it('ignores nonnumeric cells in sums while counting their rows', () => {
+    const sales = parseCsv('region,amount\nnorth,10\nnorth,n/a\nsouth,5\n');
+    const { lines, total } = buildReport(sales, { groupBy: 'region', sum: ['amount'] });
+    assert.deepEqual(lines, [
+      ['north', '2', '10'],
+      ['south', '1', '5'],
+    ]);
+    assert.deepEqual(total, ['total', '3', '15']);
+  });
+
   it('sorts by the name of the group, both ways', () => {
     const namesBy = (sort: string) => buildReport(table, { groupBy: 'region', sort }).lines.map(([name]) => name);
     assert.deepEqual(namesBy('region'), ['east', 'north', 'south']);
