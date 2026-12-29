@@ -22,7 +22,7 @@ function renderText(report: Report): string {
 
 /** A Markdown table with the totals in bold. */
 function renderMarkdown({ columns, lines, total }: Report): string {
-  const row = (cells: string[]) => `| ${cells.join(' | ')} |`;
+  const row = (cells: string[]) => `| ${cells.map((cell) => cell.replaceAll('|', '\\|')).join(' | ')} |`;
   return [row(columns), row(columns.map(() => '---')), ...lines.map(row), row(total.map((cell) => `**${cell}**`))].join(
     '\n',
   );

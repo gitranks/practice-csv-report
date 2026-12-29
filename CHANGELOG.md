@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Fixed: pipes in group names and column headers no longer split Markdown table cells.
+
 - Fixed: totals are rounded to two decimal places, so `2.125 + 10.25` is shown as `12.38` and not as `12.375`.
 
 ## 0.2.0

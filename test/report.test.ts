@@ -69,6 +69,18 @@ describe('render', () => {
     );
   });
 
+  it('escapes pipes in headers and group names only in Markdown', () => {
+    const products = buildReport(parseCsv('item|size,amount\nlamp | small|blue,10\n'), {
+      groupBy: 'item|size',
+      sum: ['amount'],
+    });
+    const rows = render(products, 'markdown').split('\n');
+    assert.equal(rows[0], '| item\\|size | count | amount |');
+    assert.equal(rows[2], '| lamp \\| small\\|blue | 1 | 10 |');
+    assert.ok(render(products, 'text').includes('lamp | small|blue'));
+    assert.ok(render(products, 'csv').includes('lamp | small|blue,1,10'));
+  });
+
   it('writes CSV with quotes where they are needed', () => {
     const cities = buildReport(parseCsv('city\n"Paris, France"\n'), { groupBy: 'city' });
     assert.equal(render(cities, 'csv'), 'city,count\n"Paris, France",1\ntotal,1');
