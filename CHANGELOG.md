@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Fixed: totals are rounded to two decimal places, so `2.125 + 10.25` is shown as `12.38` and not as `12.375`.
+- Documented: `--limit <number>` is in the `--help` text and in the README's table of options.
 
 ## 0.2.0
 

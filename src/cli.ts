@@ -11,6 +11,7 @@ const HELP = `Usage: csv-report <file> --group-by <column> [options]
   --group-by <column>      one row for each value of the column
   --sum <column>           add the column up in each group; can be given more than once
   --sort <column>          sort the groups by a column of the report; --sort=-<column> turns it around
+  --limit <number>         show this many groups, a whole number above 0, after --sort; the rest are added up in "other"
   --format <name>          ${FORMATS.join(', ')}
   --delimiter <character>  what separates the cells, a comma by default
   --help                   show this text`;

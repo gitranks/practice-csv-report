@@ -29,4 +29,5 @@ it('ends with 2 and says why when something is wrong', () => {
 
 it('shows the help', () => {
   assert.match(run(['--help']).out, /^Usage: csv-report/);
+  assert.match(run(['--help']).out, /^ {2}--limit <number> .*whole number above 0/m);
 });

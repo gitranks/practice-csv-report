@@ -24,6 +24,7 @@ It needs Node.js 22.18 or newer, which runs TypeScript as it is, and has no depe
 | `--group-by <column>` | One row for each value of the column, with a count. Required |
 | `--sum <column>` | Adds the column up in each group. Can be given more than once |
 | `--sort <column>` | Sorts the groups by a column of the report. `--sort=-<column>` turns the order around |
+| `--limit <number>` | Shows at most this many groups, taken after `--sort`, and adds the rest up in one last row, `other`. A whole number above 0; anything else is an error |
 | `--format <name>` | `text` (the default), `markdown` or `csv` |
 | `--delimiter <character>` | What separates the cells of the file. A comma by default |
 
