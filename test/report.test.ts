@@ -26,6 +26,19 @@ describe('buildReport', () => {
     assert.deepEqual(namesBy('-region'), ['south', 'north', 'east']);
   });
 
+  it('sorts count and summed columns by number', () => {
+    const numbers = parseCsv('region,amount\nnorth,100\nsouth,20\nwest,3\n');
+    const byCount = buildReport(numbers, { groupBy: 'region', sort: 'count' }).lines.map(([name]) => name);
+    assert.deepEqual(byCount, ['north', 'south', 'west']);
+
+    const byAmount = buildReport(numbers, { groupBy: 'region', sum: ['amount'], sort: 'amount' }).lines.map(([name]) => name);
+    assert.deepEqual(byAmount, ['west', 'south', 'north']);
+    assert.deepEqual(
+      buildReport(numbers, { groupBy: 'region', sum: ['amount'], sort: '-amount' }).lines.map(([name]) => name),
+      ['north', 'south', 'west'],
+    );
+  });
+
   it('puts the groups past the limit into one row', () => {
     const { lines } = buildReport(table, { groupBy: 'region', sum: ['amount'], limit: 1 });
     assert.deepEqual(lines, [

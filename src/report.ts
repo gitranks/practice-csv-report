@@ -71,7 +71,10 @@ function sorted(lines: string[][], columns: string[], sort: string | undefined):
   const name = down ? sort.slice(1) : sort;
   const at = columns.indexOf(name);
   if (at < 0) throw new CsvError(`Cannot sort by "${name}". The report has: ${columns.join(', ')}`);
-  const inOrder = lines.toSorted((a, b) => (a[at] < b[at] ? -1 : a[at] > b[at] ? 1 : 0));
+  const inOrder = lines.toSorted((a, b) => {
+    if (at === 0) return a[at] < b[at] ? -1 : a[at] > b[at] ? 1 : 0;
+    return Number(a[at]) - Number(b[at]);
+  });
   return down ? inOrder.reverse() : inOrder;
 }
 
